@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomadai Locals | Build freedom with AI</title>
+<meta name="description" content="From first guides to robust AI systems, with you in the loop. Nomadai Locals helps enterprises, entrepreneurs and employees put AI to practical use.">
+<link rel="icon" type="image/svg+xml" href="assets/brand/bolt.svg">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { cream: '#F0E4D2', espresso: '#1A0F0A', cocoa: '#3D2418', honey: '#D9A35C', mata: '#2F5A43', ember: '#F46A1F', sandline: '#D6C4AB' },
+    fontFamily: { display: ['Archivo', 'sans-serif'], sans: ['Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+  } } };
+</script>
+<style>
+  @font-face { font-family: Archivo; src: url("assets/fonts/Archivo-Variable.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  @font-face { font-family: Inter; src: url("assets/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
+  /* Values from brand_assets/03_Colors/nomadai-locals_colors_v1.css */
+  :root { --cream: #F0E4D2; --espresso: #1A0F0A; --cocoa: #3D2418; --honey: #D9A35C; --mata: #2F5A43; --ember: #F46A1F; --line: #D6C4AB; --spring: cubic-bezier(.34, 1.4, .64, 1); }
+  html { scroll-behavior: smooth; background: var(--cream); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { background: var(--cream); color: var(--espresso); font-family: Inter, sans-serif; overflow-x: hidden; }
+  .wrap { width: min(1280px, 100% - 40px); margin-inline: auto; }
+
+  .h1, .h2, .h3, .h4 { font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-wrap: balance; }
+  .h1 { font-size: clamp(44px, 5.6vw, 80px); line-height: .98; letter-spacing: -.04em; }
+  .h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -.03em; }
+  .h3 { font-size: 26px; line-height: 1.1; letter-spacing: -.02em; }
+  .h4 { font-size: 24px; line-height: 1.1; letter-spacing: -.02em; }
+  .hl { color: inherit; white-space: nowrap; background: linear-gradient(var(--honey), var(--honey)) 0 62% / 100% 62% no-repeat; padding-inline: .08em; }
+  .sub { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; }
+  .lead { font-size: 17px; line-height: 1.6; }
+  .copy { font-size: 16px; line-height: 1.6; }
+  .item { font-size: 17px; line-height: 1.6; font-weight: 500; }
+  p { text-wrap: pretty; }
+  .soft { color: var(--cocoa); }
+  .tag { font: 500 13px/1.4 "JetBrains Mono", monospace; letter-spacing: .15em; text-transform: uppercase; color: var(--mata); }
+  .tag-night { color: var(--honey); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 28px; border-radius: 10px; font-size: 16px; font-weight: 500; line-height: 1.25; text-align: center; transition: transform .35s var(--spring), opacity .2s; }
+  .btn-sm { min-height: 40px; padding: 8px 18px; font-size: 15px; }
+  .btn-ember { background: var(--ember); color: var(--espresso); }
+  .btn-ink { background: var(--espresso); color: var(--cream); }
+  .btn-cream { background: var(--cream); color: var(--espresso); }
+  .btn:hover, .round:hover { transform: translateY(-2px); }
+  .btn:active, .round:active { transform: scale(.96); }
+  .link { transition: opacity .2s; }
+  .link:hover { opacity: .7; }
+  .link:active { opacity: .5; }
+  :focus-visible { outline: 2px solid var(--mata); outline-offset: 3px; border-radius: 6px; }
+  .btn:focus-visible { border-radius: 10px; }
+  .prompt :focus-visible, footer :focus-visible { outline-color: var(--honey); }
+
+  /* Hero */
+  .hero { position: relative; min-height: max(880px, 55.15vw); overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
+  .hero-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+  .nav { width: min(1240px, 100% - 24px); height: 64px; border-radius: 14px; background: var(--cream); border: 1px solid var(--line); }
+  .menu { background: var(--cream); border: 1px solid var(--line); }
+  .prompt { width: 100%; max-width: 653px; border-radius: 16px; background: var(--espresso); color: var(--cream); }
+  .prompt:focus-within { outline: 2px solid var(--honey); outline-offset: 2px; }
+  .prompt textarea { display: block; width: 100%; height: 92px; padding: 20px 22px 0; background: none; resize: none; outline: none; font-size: 16px; line-height: 1.5; color: var(--cream); }
+  .prompt textarea::placeholder { color: var(--cream); opacity: 1; }
+  .pills { height: 126px; overflow: hidden; -webkit-mask: linear-gradient(#0003, #000 36%, #000 60%, #0006); mask: linear-gradient(#0003, #000 36%, #000 60%, #0006); }
+  .pills-track { animation: pills 24s cubic-bezier(.6, 0, .2, 1) infinite; }
+  @keyframes pills { 0%, 20% { transform: translateY(-16px); } 25%, 45% { transform: translateY(-66px); } 50%, 70% { transform: translateY(-116px); } 75%, 95% { transform: translateY(-166px); } 100% { transform: translateY(-216px); } }
+  .pill { display: flex; align-items: center; gap: 12px; width: 291px; height: 38px; margin-bottom: 12px; padding-left: 11px; border-radius: 10px; background: var(--cream); border: 1px solid var(--line); font-size: 15px; color: var(--espresso); }
+  .pill:hover { border-color: var(--cocoa); }
+  .pill:active { opacity: .7; }
+  .pill:focus-visible { outline-offset: -2px; }
+  .pills:hover .pills-track, .pills:focus-within .pills-track { animation-play-state: paused; }
+  .chip { display: grid; place-items: center; flex: none; border-radius: 5px; background: var(--cocoa); color: var(--cream); }
+
+  /* Marquees */
+  .fade-x { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent 2%, #000 14%, #000 84%, transparent 98%); mask: linear-gradient(90deg, transparent 2%, #000 14%, #000 84%, transparent 98%); }
+  .run { display: flex; width: max-content; animation: run var(--t, 40s) linear infinite; animation-delay: var(--d, 0s); }
+  .run.back { animation-direction: reverse; }
+  .fade-x:hover .run { animation-play-state: paused; }
+  @keyframes run { to { transform: translateX(-50%); } }
+  .brand { margin-right: 68px; font: 500 24px/38px Inter, sans-serif; color: var(--cocoa); }
+  .app { display: grid; place-items: center; width: 70px; height: 70px; margin-right: 52px; border-radius: 12px; background: var(--cream); border: 1px solid var(--line); }
+  .app img { width: 36px; height: 36px; object-fit: contain; }
+
+  /* Scroll-filled statements */
+  .fill span { opacity: var(--rest); transition: opacity .3s; }
+  .dots { position: absolute; z-index: -1; left: 50%; transform: translateX(-50%); pointer-events: none; }
+
+  .card { border-radius: 16px; padding: 8px; border: 1px solid var(--line); }
+  .card > svg { display: block; width: 100%; height: 333px; border-radius: 10px; }
+  .card > .tall { height: 346px; }
+  .card svg, .panel svg { fill: var(--espresso); }
+  .flat { border-radius: 16px; border: 1px solid var(--line); }
+  .panel { overflow: hidden; border-radius: 10px; }
+  .panel svg { display: block; width: 100%; height: auto; }
+  .tick { display: grid; place-items: center; width: 32px; height: 32px; flex: none; color: var(--mata); }
+  svg text { font-family: Inter, sans-serif; }
+
+  .case { display: block; padding-block: 5px; text-align: left; letter-spacing: inherit; font-stretch: inherit; color: var(--cocoa); text-decoration: underline 3px transparent; text-underline-offset: 7px; transition: opacity .2s, transform .35s var(--spring); }
+  .case[aria-selected="true"] { color: var(--espresso); text-decoration-color: var(--mata); }
+  .case:hover { transform: translateX(4px); }
+  .case:active { opacity: .6; }
+  .round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--espresso); color: var(--cream); transition: transform .35s var(--spring); }
+
+  details { border-top: 1px solid var(--line); }
+  details:first-child { border-top: 0; }
+  details > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 75px; padding: 0 23px; cursor: pointer; list-style: none; transition: opacity .2s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { opacity: .65; }
+  summary:active { opacity: .45; }
+  summary svg { flex: none; }
+  details[open] .plus { display: none; }
+
+  @media (min-width: 1024px) {
+    .stage { min-height: 525px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .card > svg, .card > .tall { height: auto; }
+  }
+  @media (max-width: 767px) {
+    .hero { min-height: 860px; }
+    .hero-art { top: auto; height: 46%; -webkit-mask: linear-gradient(transparent, #000 35%); mask: linear-gradient(transparent, #000 35%); }
+  }
+  @media (max-width: 639px) {
+    .card > svg { height: 215px; }
+    .prompt textarea { height: 76px; }
+    .card > .tall { height: 300px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .pills-track { transform: translateY(-16px); }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <defs>
+    <symbol id="spark" viewBox="0 0 16 16"><path fill="currentColor" d="M6.5 2C7 5 8.5 6.5 11.5 7C8.5 7.5 7 9 6.5 12C6 9 4.5 7.5 1.5 7C4.5 6.5 6 5 6.5 2ZM12 9.5C12.3 11 13 11.7 14.5 12C13 12.3 12.3 13 12 14.5C11.7 13 11 12.3 9.5 12C11 11.7 11.7 11 12 9.5Z"/></symbol>
+    <symbol id="up" viewBox="0 0 16 16"><path d="M8 13.5V2.8M3.5 7L8 2.5L12.5 7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="ok" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M6.8 10.2L9 12.3L13.2 8"/></g></symbol>
+    <symbol id="skirt-shape" viewBox="0 0 786 590"><path d="M82 338V362Q82 368 92 374L424 566Q436 573 448 566L969 262V228L436 537Z" fill="#3D2418" fill-opacity=".6"/><path d="M84 368L424 566Q436 573 448 566L969 262" fill="none" stroke="#F0E4D2" stroke-opacity=".5" stroke-width="1.3"/></symbol>
+  </defs>
+</svg>
+
+<a href="#main" class="btn btn-ink fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
+
+<header class="hero" id="top">
+  <img class="hero-art" src="assets/hero-city-brand.webp" alt="" width="1962" height="1083">
+
+  <nav class="nav relative z-20 mx-auto mt-4 flex items-center justify-between pl-5 pr-[11px]" aria-label="Main">
+    <a href="#top" class="link"><img src="assets/brand/logo-day.svg" alt="Nomadai Locals" width="888" height="115" class="h-auto w-[150px] sm:w-[178px]"></a>
+    <div id="menu" class="menu absolute inset-x-0 top-[72px] hidden flex-col gap-1 rounded-[14px] p-4 text-[16px] lg:inset-x-auto lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2 lg:flex-row lg:gap-6 lg:!border-0 lg:p-0 lg:text-[15px]">
+      <a class="link py-2 lg:py-1" href="#features">What we build</a><a class="link py-2 lg:py-1" href="#steps">How it works</a><a class="link py-2 lg:py-1" href="#use-cases">Who it’s for</a><a class="link py-2 lg:py-1" href="#faq">FAQ</a>
+    </div>
+    <div class="flex items-center gap-1">
+      <a href="#contact" class="btn btn-sm btn-ink">Contact</a>
+      <button id="burger" type="button" class="link grid h-11 w-11 place-items-center lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" stroke="currentColor" stroke-width="1.7"><path d="M2 6.5H18M2 13.5H18"/></svg></button>
+    </div>
+  </nav>
+
+  <div class="mx-auto flex max-w-[780px] flex-col items-center px-4 pt-[72px] text-center md:pt-[92px]">
+    <h1 class="h1">Build freedom <mark class="hl">with AI.</mark></h1>
+    <p class="sub soft mt-[26px] max-w-[560px]">From first guides to robust systems, with you in the loop. We’ll guide you.</p>
+    <form id="ask" class="prompt mt-[34px] text-left">
+      <textarea id="q" aria-label="What takes up too much of your week?" placeholder="What takes up too much of your week?"></textarea>
+      <div class="flex justify-end p-3"><button class="btn btn-ember w-full sm:w-auto">Book a free AI diagnosis</button></div>
+    </form>
+    <div class="pills mt-[26px]"><div class="pills-track" id="pills">
+      <button type="button" class="pill"><span class="chip h-5 w-5"><svg width="15" height="15"><use href="#spark"/></svg></span>Drafting weekly posts</button>
+      <button type="button" class="pill"><span class="chip h-5 w-5"><svg width="15" height="15"><use href="#spark"/></svg></span>Sorting the inbox</button>
+      <button type="button" class="pill"><span class="chip h-5 w-5"><svg width="15" height="15"><use href="#spark"/></svg></span>Preparing proposals</button>
+      <button type="button" class="pill"><span class="chip h-5 w-5"><svg width="15" height="15"><use href="#spark"/></svg></span>Writing up meetings</button>
+    </div></div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pt-[61px] text-center" aria-label="AI models we work with">
+    <p class="tag">Any model. Your infrastructure.</p>
+    <div class="fade-x mx-auto mt-[17px] w-[min(1000px,100%)]"><div class="run" id="brands" style="--d:-18.3s">
+      <span class="brand">Claude</span><span class="brand">Gemini</span><span class="brand">ChatGPT</span><span class="brand">Muse</span><span class="brand">Grok</span><span class="brand">Hermes</span>
+    </div></div>
+  </section>
+
+  <section class="relative isolate overflow-x-clip pt-[120px] md:pt-[201px]">
+    <canvas class="dots top-[159px]" data-dots width="1200" height="1200" style="width:600px;height:600px"></canvas>
+    <div class="wrap flex flex-col items-center">
+      <p class="tag">The problem</p>
+      <h2 data-lit="1.55" class="h2 fill mt-[18px] max-w-[830px] text-center !leading-[1.1]" style="--rest:.2">Good people lose their days to small work. The work that fills a week is rarely the work that moves you forward.</h2>
+      <ul class="mt-[58px] w-full max-w-[688px]">
+        <li class="grid grid-cols-[32px_1fr] items-center gap-x-5 border-b border-sandline py-[28px] md:min-h-[108px] md:grid-cols-[32px_244px_1fr] md:py-0"><span class="chip h-8 w-8"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2.5" width="14" height="5.5" rx="1"/><rect x="2" y="10" width="14" height="5.5" rx="1"/><path d="M5 5.3H5.1M11.5 5.3H13M5 12.8H5.1M11.5 12.8H13" stroke-linecap="round"/></svg></span><h3 class="text-[17px] font-medium">The same work, again</h3><p class="copy soft col-start-2 mt-2 md:col-start-3 md:mt-0">Updates, reports and follow-ups get rebuilt from scratch every week.</p></li>
+        <li class="grid grid-cols-[32px_1fr] items-center gap-x-5 border-b border-sandline py-[28px] md:min-h-[108px] md:grid-cols-[32px_244px_1fr] md:py-0"><span class="chip h-8 w-8"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2.5V15.5H16.5M4.5 11.5L8 8L10.5 10L15 5M11.5 4.5H15.3V8.3"/></svg></span><h3 class="text-[17px] font-medium">Disconnected tools</h3><p class="copy soft col-start-2 mt-2 md:col-start-3 md:mt-0">Your notes, messages and files live in different places, so you become the link between them.</p></li>
+        <li class="grid grid-cols-[32px_1fr] items-center gap-x-5 border-b border-sandline py-[28px] md:min-h-[108px] md:grid-cols-[32px_244px_1fr] md:py-0"><span class="chip h-8 w-8"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M9 5L6 10.8A2.6 2.6 0 1 1 3.3 10M8 6.8A2.7 2.7 0 1 1 11.5 5L13.5 9.2A2.9 2.9 0 1 1 11.5 13H6.5"/></svg></span><h3 class="text-[17px] font-medium">Too much AI noise</h3><p class="copy soft col-start-2 mt-2 md:col-start-3 md:mt-0">New tools arrive every week. It’s hard to tell which ones are worth your time.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features" class="wrap pt-[120px] md:pt-[199px]">
+    <p class="tag">What we build</p>
+    <h2 class="h2 !leading-[1.21] mt-[17px] max-w-[540px]">Practical AI systems for everyday work</h2>
+    <p class="lead soft mt-[22px] max-w-[580px]">Start with one routine. We build a system around it, and you approve what matters.</p>
+    <div class="mt-[60px] grid gap-[22px] lg:grid-cols-[510fr_747fr]">
+      <article class="card">
+        <svg viewBox="270 246 573 385" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="270" y="246" width="573" height="385" fill="#3D2418"/><path d="M270 246H370.5V327H270ZM370.5 246H472.5V327H370.5ZM270 327H370.5V429H270ZM778 327H843V429H778ZM370.5 327H472.5V429H370.5ZM472.5 429H574.5V530H472.5ZM574.5 429H676.5V530H574.5ZM778 429H843V530H778ZM472.5 530H574.5V631H472.5ZM574.5 530H676.5V631H574.5Z" fill="#1A0F0A" fill-opacity=".35"/><path d="M370.5 246V631M472.5 246V631M574.5 246V631M676.5 246V631M778 246V631M270 327H843M270 429H843M270 530H843" stroke="#1A0F0A" stroke-opacity=".6" stroke-width="1.5" fill="none"/>
+          <g><rect x="378" y="331" width="355" height="55" rx="8" fill="#F0E4D2"/><rect x="378" y="412" width="355" height="55" rx="8" fill="#F0E4D2"/><rect x="378" y="492" width="355" height="55" rx="8" fill="#F0E4D2"/></g>
+          <g fill="none" stroke="#D6C4AB" stroke-width="1.2"><rect x="378" y="331" width="355.5" height="55" rx="8"/><rect x="378" y="412" width="355.5" height="55" rx="8"/><rect x="378" y="492" width="355.5" height="55" rx="8"/></g>
+          <path d="M555.5 391V406M548 399L555.5 406.5L563 399M555.5 472V487M548 480L555.5 487.5L563 480" fill="none" stroke="#D9A35C" stroke-width="1.8"/>
+          <g fill="#3D2418"><path d="M404 350L397 360H402L400.5 367L408 356.5H403Z"/><path d="M402.5 430.5Q404 438 411 439Q404 440 402.5 447.5Q401 440 394 439Q401 438 402.5 430.5Z"/><circle cx="402.5" cy="516" r="3.7"/><path d="M396 526Q396 520.5 402.5 520.5Q409 520.5 409 526Z"/></g>
+          <g font-size="13.9" fill="#1A0F0A"><text x="422" y="363">You write a brief</text><text x="422" y="443.5">The agent drafts it</text><text x="422" y="524">You approve or edit</text></g>
+        </svg>
+        <div class="px-[15px] pb-[15px] pt-[16px]"><h3 class="h4">Workflows you can follow</h3><p class="copy soft mt-[10px] max-w-[450px]">Turn a routine into clear steps. You can see what happens at each one, and change it.</p></div>
+      </article>
+      <article class="card">
+        <svg viewBox="885 246 847 386" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="885" y="246" width="847" height="386" fill="#3D2418"/><path d="M1099 246H1206V288H1099ZM1313 246H1420V288H1313ZM1420 246H1527V288H1420ZM1420 288H1527V395H1420ZM1313 288H1420V395H1313ZM885 395H991.5V502H885ZM885 502H991.5V609H885ZM1420 502H1527V609H1420ZM1527 502H1634V609H1527ZM1099 609H1206V632H1099ZM1206 609H1313V632H1206Z" fill="#1A0F0A" fill-opacity=".35"/><path d="M991.5 246V632M1099 246V632M1206 246V632M1313 246V632M1420 246V632M1527 246V632M1634 246V632M885 288H1732M885 395H1732M885 502H1732M885 609H1732" stroke="#1A0F0A" stroke-opacity=".6" stroke-width="1.5" fill="none"/>
+          <g fill="#F0E4D2"><rect x="1126" y="317" width="364" height="56" rx="8"/><rect x="1047" y="465" width="124" height="96" rx="8"/><rect x="1180" y="465" width="124" height="96" rx="8"/><rect x="1312.5" y="465" width="124" height="96" rx="8"/><rect x="1445" y="465" width="124" height="96" rx="8"/></g>
+          <g fill="none" stroke="#D6C4AB" stroke-width="1.3"><path d="M1307 390Q1307 416 1285 416H1150Q1126 416 1126 440V464M1285 416H1270Q1246 416 1246 440V464M1307 390Q1307 416 1329 416H1464Q1488 416 1488 440V464M1329 416H1342Q1366 416 1366 440V464"/><path d="M1307 385V395Q1307 416 1285 416H1262M1307 395Q1307 416 1329 416H1346" stroke="#D9A35C" stroke-width="1.6"/></g>
+          <circle cx="1148" cy="344.5" r="8" fill="none" stroke="#2F5A43" stroke-width="3" stroke-dasharray="1.7 2.49"/>
+          <g fill="#2F5A43"><circle cx="1066" cy="483.5" r="3.7"/><circle cx="1198.5" cy="483.5" r="3.7"/><circle cx="1331" cy="483.5" r="3.7"/><circle cx="1463.5" cy="483.5" r="3.7"/></g>
+          <text x="1167" y="351" font-size="18.5">Ask your guide</text><g font-size="16.2"><text x="1062" y="539.5">Writing</text><text x="1195" y="539.5">Research</text><text x="1327.5" y="539.5">Planning</text><text x="1460" y="539.5">Admin</text></g>
+        </svg>
+        <div class="px-[15px] pb-[15px] pt-[16px]"><h3 class="h4">Guides for your first steps</h3><p class="copy soft mt-[10px] max-w-[490px]">Learn to use AI on the work you already do, one task at a time, in plain English.</p></div>
+      </article>
+    </div>
+    <div class="mt-[22px] grid gap-[22px] lg:grid-cols-[747fr_510fr]">
+      <article class="card">
+        <svg viewBox="270 805 847 385" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><rect x="270" y="805" width="847" height="385" fill="#3D2418"/><path d="M912 805H1018.5V911H912ZM1018.5 805H1117V911H1018.5ZM270 1125H376V1190H270ZM376 1125H482.5V1190H376Z" fill="#1A0F0A" fill-opacity=".35"/><path d="M376 805V1190M482.5 805V1190M590 805V1190M697 805V1190M804 805V1190M912 805V1190M1018.5 805V1190M270 911H1117M270 1018H1117M270 1125H1117" stroke="#1A0F0A" stroke-opacity=".6" stroke-width="1.5" fill="none"/>
+          <rect x="473" y="864" width="438" height="340" rx="8" fill="#F0E4D2"/><path d="M473 962H911" stroke="#D6C4AB" stroke-width="1.5"/>
+          <g font-size="13.9"><g fill="#3D2418"><text x="490" y="899">From</text><text x="490" y="934">To</text></g><g fill="#3D2418"><text x="557" y="899">Your agent</text><text x="557" y="934">Julia</text></g></g>
+          <text x="490" y="1002" font-size="16.1" font-weight="500" fill="#3D2418">Hi Julia</text>
+          <path d="M600 1033H858M600 1055H846M600 1077H842" stroke="#D6C4AB" stroke-width="7.5" stroke-linecap="round"/>
+          <rect x="325" y="1025" width="381" height="130" rx="8" fill="#F0E4D2"/><rect x="325" y="1025" width="381" height="130" rx="8" fill="none" stroke="#D6C4AB"/>
+          <path fill="#3D2418" d="M354 1044Q356 1053 365 1054.5Q356 1056 354 1065Q352 1056 343 1054.5Q352 1053 354 1044Z"/>
+          <g font-size="16.1"><text x="375" y="1061">Here’s a draft reply. Shall we send it, or</text><text x="375" y="1086.5">would you like to edit it first?</text></g>
+          <rect x="375" y="1102.5" width="125" height="34" rx="4" fill="#1A0F0A"/><text x="437.5" y="1125" font-size="14.7" fill="#F0E4D2" text-anchor="middle">Approve</text>
+        </svg>
+        <div class="px-[15px] pb-[15px] pt-[16px]"><h3 class="h4">Agents that draft, not decide</h3><p class="copy soft mt-[10px] max-w-[450px]">Replies and proposals arrive as drafts. Nothing goes out until you say so.</p></div>
+      </article>
+      <article class="card">
+        <svg viewBox="1158 804 574 385" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="1158" y="804" width="574" height="385" fill="#3D2418"/><path d="M1565.5 804H1667V884H1565.5ZM1565.5 884H1667V987H1565.5ZM1158 987H1259.5V1088H1158ZM1158 1088H1259.5V1189H1158Z" fill="#1A0F0A" fill-opacity=".35"/><path d="M1259.5 804V1189M1361 804V1189M1463 804V1189M1565.5 804V1189M1667 804V1189M1158 884H1732M1158 987H1732M1158 1088H1732" stroke="#1A0F0A" stroke-opacity=".6" stroke-width="1.5" fill="none"/>
+          <rect x="1251" y="860" width="388" height="350" rx="8" fill="#F0E4D2"/><path d="M1251 914H1639" stroke="#D6C4AB" stroke-width="1.5"/>
+          <text x="1268" y="892" font-size="13.9">Your agents</text><circle cx="1583" cy="887" r="5.5" fill="#2F5A43"/><text x="1594" y="892" font-size="13.9">Live</text>
+          <g fill="#F0E4D2" stroke="#D6C4AB" stroke-width="1.3"><rect x="1268" y="933.5" width="172" height="71" rx="3"/><rect x="1449" y="933.5" width="172" height="71" rx="3"/><rect x="1268" y="1050" width="353" height="43" rx="3"/><rect x="1268" y="1103.5" width="353" height="44" rx="3"/><rect x="1268" y="1157.5" width="353" height="44" rx="3"/></g>
+          <g font-size="20.8" font-weight="500"><text x="1278" y="963.5">Drafts</text><text x="1459" y="963.5">Approved</text></g>
+          <path d="M1281 979H1377M1462 979H1558M1301 1071.5H1397M1301 1125.5H1397M1301 1179H1397" stroke="#D6C4AB" stroke-width="6.5" stroke-linecap="round"/>
+          <text x="1268" y="1037" font-size="11.6" font-weight="500" fill="#3D2418">RUNNING AGENTS</text><g fill="#2F5A43"><circle cx="1285" cy="1071.5" r="3.7"/><circle cx="1285" cy="1125.5" r="3.7"/><circle cx="1285" cy="1179" r="3.7"/></g>
+        </svg>
+        <div class="px-[15px] pb-[15px] pt-[16px]"><h3 class="h4">One place to see it all</h3><p class="copy soft mt-[10px]">See which agents are running and what is waiting for you.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="overview" class="wrap pt-[120px] md:pt-[202px]">
+    <div class="flex flex-col items-center text-center">
+      <p class="tag">How it fits together</p>
+      <h2 class="h2 mt-[14px]">From scattered tools to one system</h2>
+      <p class="lead soft mt-[24px] max-w-[700px]">Three parts, working together: your tools connect, you see what is happening, and routine work moves forward with your approval.</p>
+    </div>
+    <article class="flat stage mt-[60px] grid gap-8 p-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:grid-cols-[577px_679px] lg:gap-2">
+      <div class="flex flex-col justify-between gap-14 p-5 lg:py-[32px] lg:pl-[32px]">
+        <div><h3 class="h3">Connect what you have</h3><p class="lead soft mt-[22px] max-w-[460px]">We start with the tools you already use, so your system works with your information instead of around it.</p></div>
+        <ul class="item space-y-4"><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>Your own tools and accounts</li><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>Any model, chosen for the task</li><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>Clear limits on what AI can read</li></ul>
+      </div>
+      <div class="panel self-center"><svg viewBox="0 0 786 590" role="img" aria-label="Connections list: inbox, calendar, documents and customer notes, all connected"><image href="assets/panel-integration-brand.webp" width="786" height="590"/><use href="#skirt-shape" width="786" height="590"/>
+        <g transform="matrix(.866 -.5 .866 .5 82 335)"><rect x="-4" y="-4" width="624" height="417" rx="15" fill="#F0E4D2"/><path d="M0 72H616" stroke="#D6C4AB"/><text x="22" y="47" font-size="23.6" font-weight="500">Connections</text><rect x="464" y="18" width="134" height="38" rx="11" fill="#F0E4D2"/><text x="478" y="43" font-size="16.1" fill="#3D2418">Your tools</text>
+          <g fill="#F0E4D2" stroke="#D6C4AB"><rect x="26" y="104" width="565" height="62" rx="13"/><rect x="26" y="178" width="565" height="62" rx="13"/><rect x="26" y="252" width="565" height="62" rx="13"/><rect x="26" y="326" width="565" height="62" rx="13"/></g>
+          <g font-size="18.5"><text x="44" y="141">Inbox</text><text x="44" y="215">Calendar</text><text x="44" y="289">Documents</text><text x="44" y="363">Customer notes</text></g>
+          <g font-size="16.2" fill="#3D2418"><text x="500" y="141">Connected</text><text x="500" y="215">Connected</text><text x="500" y="289">Connected</text><text x="500" y="363">Connected</text></g><g fill="#2F5A43"><circle cx="488" cy="135" r="4.5"/><circle cx="488" cy="209" r="4.5"/><circle cx="488" cy="283" r="4.5"/><circle cx="488" cy="357" r="4.5"/></g></g></svg></div>
+    </article>
+    <article class="flat stage mt-[60px] grid gap-8 p-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] xl:grid-cols-[679px_1fr] lg:gap-2">
+      <div class="panel order-2 self-center lg:order-none"><svg viewBox="0 0 786 590" role="img" aria-label="Activity view: posts drafted, a reply waiting for you, a report approved, and a log of your decisions"><image href="assets/panel-analytics-brand.webp" width="786" height="590"/><use href="#skirt-shape" width="786" height="590"/>
+        <g transform="matrix(.866 -.5 .866 .5 82 335)"><rect x="-4" y="-4" width="624" height="417" rx="15" fill="#F0E4D2"/><path d="M0 72H616" stroke="#D6C4AB"/><text x="22" y="47" font-size="23.6" font-weight="500">Activity</text><rect x="460" y="17" width="136" height="42" rx="12" fill="#F0E4D2"/><rect x="463" y="20" width="62" height="36" rx="10" fill="#F0E4D2"/><g font-size="16.2"><text x="478" y="44" font-weight="500">Day</text><text x="543" y="44" fill="#3D2418">Week</text></g>
+          <g fill="#F0E4D2" stroke="#D6C4AB"><rect x="26" y="104" width="180" height="94" rx="13"/><rect x="218.5" y="104" width="180" height="94" rx="13"/><rect x="411" y="104" width="180" height="94" rx="13"/><rect x="26" y="211" width="565" height="177" rx="13"/></g>
+          <g font-size="16.1" fill="#3D2418"><text x="42" y="138">Posts</text><text x="234" y="138">Client reply</text><text x="427" y="138">Report</text></g><g font-size="24" font-weight="600"><text x="42" y="174">Drafted</text><text x="234" y="174">Waiting</text><text x="427" y="174">Approved</text></g>
+          <path d="M46 272H571M46 326H571" stroke="#D6C4AB"/><g font-size="17"><text x="46" y="252">Weekly report</text><text x="571" y="252" text-anchor="end">Approved by you</text><text x="46" y="306">Client reply</text><text x="571" y="306" text-anchor="end">Edited by you</text><text x="46" y="360">Invoice reminder</text><text x="571" y="360" text-anchor="end">Stopped by you</text></g></g></svg></div>
+      <div class="flex flex-col justify-between gap-14 p-5 lg:py-[32px] lg:pl-[53px]">
+        <div><h3 class="h3">See what your agents do</h3><p class="lead soft mt-[22px] max-w-[460px]">Every draft, decision and change stays visible, in plain language.</p></div>
+        <ul class="item space-y-4"><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>What was drafted, and why</li><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>What is waiting for you</li><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>What you approved or changed</li></ul>
+      </div>
+    </article>
+    <article class="flat stage mt-[60px] grid gap-8 p-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:grid-cols-[577px_679px] lg:gap-2">
+      <div class="flex flex-col justify-between gap-14 p-5 lg:py-[32px] lg:pl-[32px]">
+        <div><h3 class="h3">Routines with a checkpoint</h3><p class="lead soft mt-[22px] max-w-[460px]">Let the routine steps run on a schedule. The system pauses and asks when a decision is yours.</p></div>
+        <ul class="item space-y-4"><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>Workflows in plain language</li><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>Approvals where they matter</li><li class="flex items-center gap-4"><span class="tick"><svg width="20" height="20"><use href="#ok"/></svg></span>A record of every run</li></ul>
+      </div>
+      <div class="panel self-center"><svg viewBox="0 0 786 590" role="img" aria-label="Weekly workflow: collect your notes, draft the summary, wait for your approval"><image href="assets/panel-workflow-brand.webp" width="786" height="590"/><use href="#skirt-shape" width="786" height="590"/>
+        <g transform="matrix(.866 -.5 .866 .5 82 335)"><rect x="-4" y="-4" width="624" height="417" rx="15" fill="#F0E4D2"/><path d="M0 72H616" stroke="#D6C4AB"/><text x="22" y="47" font-size="23.6" font-weight="500">Workflow</text><rect x="472" y="18" width="124" height="38" rx="11" fill="#F0E4D2"/><text x="486" y="43" font-size="16.1" fill="#3D2418">Runs weekly</text>
+          <g fill="#F0E4D2" stroke="#D6C4AB"><rect x="26" y="104" width="565" height="66" rx="13"/><rect x="26" y="209" width="565" height="66" rx="13"/><rect x="26" y="314" width="565" height="66" rx="13"/></g><path d="M55 170V209M55 275V314" stroke="#3D2418" stroke-width="2.5"/>
+          <g fill="#3D2418"><rect x="39" y="121" width="32" height="32" rx="6"/><rect x="39" y="226" width="32" height="32" rx="6"/><rect x="39" y="331" width="32" height="32" rx="6"/></g><g fill="#F0E4D2" font-size="15" text-anchor="middle"><text x="55" y="142.5">1</text><text x="55" y="247.5">2</text><text x="55" y="352.5">3</text></g>
+          <g font-size="18.5"><text x="84" y="144">Collect your notes</text><text x="84" y="249">Draft the summary</text><text x="84" y="354">Wait for your approval</text></g></g></svg></div>
+    </article>
+  </section>
+
+  <section id="use-cases" class="wrap grid scroll-mt-0 gap-10 pt-[120px] md:pt-[199px] lg:grid-cols-[minmax(0,647fr)_minmax(0,503fr)] lg:gap-[60px] xl:gap-[130px]">
+    <div class="relative self-start overflow-hidden rounded-[11px]">
+      <img src="assets/use-case.webp" alt="Man in a grey blazer working on a laptop at a bright desk" width="749" height="652" class="block w-full" loading="lazy">
+      <div class="absolute inset-x-[5%] bottom-[5.6%] flex h-[max(8.6%,47px)] items-center gap-[9px] rounded-[10px] bg-espresso pl-[15px] pr-2 text-cream"><svg width="16" height="16" class="flex-none text-honey"><use href="#spark"/></svg><span id="case-prompt" class="flex-1 text-[14px]" aria-live="polite">Summarize this week’s project updates</span><span class="grid h-8 w-8 flex-none place-items-center rounded-[7px] bg-cocoa"><svg width="15" height="15"><use href="#up"/></svg></span></div>
+    </div>
+    <div class="flex flex-col lg:py-[32px]">
+      <p class="tag self-start">Who it’s for</p>
+      <div id="cases" class="h3 mt-[16px]" role="tablist" aria-label="Use cases" aria-orientation="vertical">
+        <button class="case" role="tab" aria-selected="true" data-prompt="Summarize this week’s project updates">Better enterprises</button>
+        <button class="case" role="tab" aria-selected="false" tabindex="-1" data-prompt="Draft a proposal from my call notes">Better entrepreneurs</button>
+        <button class="case" role="tab" aria-selected="false" tabindex="-1" data-prompt="Turn my meeting notes into next steps">Better employees</button>
+      </div>
+      <p class="lead soft mt-10 max-w-[420px] lg:mt-auto">Whether you run a company, work for yourself or want to do your job better, start with a task you know well.</p>
+      <a href="#contact" class="btn btn-ink mt-[20px] self-start">Contact</a>
+    </div>
+  </section>
+
+  <section id="why" class="relative isolate overflow-x-clip pt-[120px] md:pt-[199px]">
+    <canvas class="dots top-[134px]" data-dots width="1520" height="1520" style="width:760px;height:760px"></canvas>
+    <div class="wrap">
+      <p class="tag">Why Nomadai Locals</p>
+      <h2 data-lit="6.6" class="h2 fill mt-[18px] max-w-[700px] !leading-[1.1]" style="--rest:.2">AI should give you more room to live and work well. We keep it practical, show you how it works, and leave the decisions with you.</h2>
+      <div class="mt-[60px] rounded-[16px] border border-sandline">
+        <div class="grid divide-y divide-sandline lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <div class="px-6 py-[38px] md:pl-[39px]"><h3 class="h4">You stay in the loop</h3><p class="copy mt-[14px] max-w-[320px] soft">AI drafts and prepares. You approve, edit or stop it.</p></div>
+          <div class="px-6 py-[38px] md:pl-[39px]"><h3 class="h4">Any model</h3><p class="copy mt-[14px] max-w-[320px] soft">Choose the model that suits the task, and switch when a better one comes along.</p></div>
+          <div class="px-6 py-[38px] md:pl-[39px]"><h3 class="h4">Your infrastructure</h3><p class="copy mt-[14px] max-w-[320px] soft">Your system is built around your own tools and accounts.</p></div>
+        </div>
+        <div class="flex flex-col justify-between gap-8 border-t border-sandline px-6 py-[39px] md:flex-row md:items-center md:px-[39px]">
+          <div><h3 class="h4">You have the last word</h3><p class="copy mt-[8px] max-w-[450px] soft">Every important step waits for one of three answers from you.</p></div>
+          <ul class="flex flex-none gap-2 text-[16px] font-medium"><li class="rounded-[10px] border border-sandline px-5 py-3">Approve</li><li class="rounded-[10px] border border-sandline px-5 py-3">Edit</li><li class="rounded-[10px] border border-sandline px-5 py-3">Stop</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" class="wrap pt-[120px]">
+    <p class="tag">Example systems</p>
+    <div class="mt-[18px] flex items-end justify-between gap-6"><h2 class="h2">What you could build</h2><div class="mb-[-2px] flex gap-2"><button id="prev" class="round" aria-label="Previous example"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 3.5L5.5 9L11 14.5"/></svg></button><button id="next" class="round" aria-label="Next example"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3.5L12.5 9L7 14.5"/></svg></button></div></div>
+    <div id="deck" class="mt-[48px] grid gap-4 md:grid-cols-3">
+      <article class="flex min-h-[300px] flex-col justify-between gap-10 rounded-[16px] bg-cocoa p-7 text-cream md:min-h-[380px]"><p class="tag tag-night">Example</p><div><h3 class="h3">Content desk</h3><p class="lead mt-[14px]">Collects your ideas, drafts a week of posts, and waits for your edits.</p></div></article>
+      <article class="flex min-h-[300px] flex-col justify-between gap-10 rounded-[16px] bg-cocoa p-7 text-cream md:min-h-[380px]"><p class="tag tag-night">Example</p><div><h3 class="h3">Proposal helper</h3><p class="lead mt-[14px]">Turns call notes into a first proposal, ready for you to check and price.</p></div></article>
+      <article class="flex min-h-[300px] flex-col justify-between gap-10 rounded-[16px] bg-cocoa p-7 text-cream md:min-h-[380px]"><p class="tag tag-night">Example</p><div><h3 class="h3">Inbox guide</h3><p class="lead mt-[14px]">Sorts new messages, drafts replies, and shows you what needs a personal answer.</p></div></article>
+    </div>
+  </section>
+
+  <section id="steps" class="wrap pt-[120px] md:pt-[200px]">
+    <div class="flex flex-col items-center text-center">
+      <p class="tag">How it works</p>
+      <h2 class="h2 mt-[18px]">Start small, in three steps</h2>
+      <p class="lead soft mt-[24px] max-w-[580px]">You don’t need a technical background. Bring one task that takes too much of your time.</p>
+    </div>
+    <ol class="mt-[60px] grid gap-[17px] lg:grid-cols-3">
+      <li class="card"><svg class="tall" viewBox="269 634 463 401" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="269" y="634" width="463" height="401" fill="#D6C4AB"/><path d="M691 634H732V740H691ZM373.5 740H479V846H373.5ZM479 740H585.5V846H479ZM585.5 740H691V846H585.5ZM373.5 846H479V950H373.5ZM479 846H585.5V950H479ZM585.5 846H691V950H585.5Z" fill="#F0E4D2" fill-opacity=".35"/><path d="M269 740H373.5V846H269ZM269 846H373.5V950H269Z" fill="#3D2418"/><path d="M373.5 634V1035M479 634V1035M585.5 634V1035M691 634V1035M269 740H732M269 846H732M269 950H732" stroke="#F0E4D2" stroke-width="2" fill="none"/>
+        <rect x="361" y="742" width="277" height="186" rx="8" fill="#F0E4D2" stroke="#D6C4AB"/><g font-size="16.1"><text x="379" y="775" font-weight="500">Your AI diagnosis</text><text x="379" y="808" fill="#3D2418">Where to start</text><rect x="379" y="822" width="242" height="38" rx="4" fill="#F0E4D2" stroke="#D6C4AB"/><text x="388" y="847" font-size="14.7" font-weight="500">Weekly client updates</text></g><rect x="379" y="875" width="242" height="36" rx="4" fill="#1A0F0A"/><path d="M494 893L498 897L506 888.5" fill="none" stroke="#F0E4D2" stroke-width="1.7"/></svg>
+        <div class="px-[15px] pb-[15px] pt-[23px]"><h3 class="h4 flex items-center gap-2"><span class="chip h-[26px] w-8 font-sans text-[16px] font-medium tracking-normal">1</span>Diagnosis</h3><p class="lead soft mt-[10px] max-w-[310px]">We look at how you work and find a good first task for AI.</p></div></li>
+      <li class="card"><svg class="tall" viewBox="769 634 463 401" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="769" y="634" width="463" height="401" fill="#D6C4AB"/><path d="M1086 719H1190V824H1086ZM1190 719H1232V824H1190ZM769 824H874V929H769ZM874 824H979.5V929H874ZM1086 824H1190V929H1086ZM1190 824H1232V929H1190ZM769 929H874V1035H769ZM874 929H979.5V1035H874Z" fill="#F0E4D2" fill-opacity=".35"/><path d="M874 634V1035M979.5 634V1035M1086 634V1035M1190 634V1035M769 719H1232M769 824H1232M769 929H1232" stroke="#F0E4D2" stroke-width="2" fill="none"/>
+        <rect x="840" y="787" width="320" height="95" rx="8" fill="#F0E4D2"/><text x="857" y="819.5" font-size="16.1" font-weight="500">First draft ready</text><text x="857" y="848.5" font-size="13.9" font-weight="500" fill="#3D2418">Waiting for your approval</text><path d="M859 863H1141" stroke="#D6C4AB" stroke-width="4.5" stroke-linecap="round"/><path d="M859 863H886" stroke="#2F5A43" stroke-width="4.5" stroke-linecap="round"/></svg>
+        <div class="px-[15px] pb-[15px] pt-[23px]"><h3 class="h4 flex items-center gap-2"><span class="chip h-[26px] w-8 font-sans text-[16px] font-medium tracking-normal">2</span>Build</h3><p class="lead soft mt-[10px] max-w-[310px]">We build it with you and test it on real work, one step at a time.</p></div></li>
+      <li class="card"><svg class="tall" viewBox="1269 634 463 401" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="1269" y="634" width="463" height="401" fill="#D6C4AB"/><path d="M1584 634H1690V736H1584ZM1690 634H1732V736H1690ZM1269 736H1374V841H1269ZM1269 841H1374V946H1269ZM1480 946H1584V1035H1480ZM1584 946H1690V1035H1584Z" fill="#F0E4D2" fill-opacity=".35"/><path d="M1480 634H1584V736H1480Z" fill="#3D2418"/><path d="M1374 634V1035M1480 634V1035M1584 634V1035M1690 634V1035M1269 736H1732M1269 841H1732M1269 946H1732" stroke="#F0E4D2" stroke-width="2" fill="none"/>
+        <rect x="1321" y="722" width="358" height="226" rx="8" fill="#F0E4D2"/><g fill="#F0E4D2" stroke="#D6C4AB"><rect x="1385" y="740" width="277" height="57" rx="7"/><rect x="1385" y="873" width="197" height="57" rx="7"/></g><circle cx="1356" cy="758" r="18.5" fill="#1A0F0A"/><svg x="1345" y="747" width="22" height="22" color="#D9A35C"><use href="#spark"/></svg><circle cx="1356" cy="890.5" r="18.5" fill="#2F5A43"/><text x="1356" y="895" font-size="12" font-weight="500" fill="#F0E4D2" text-anchor="middle">You</text><g font-size="13.9"><text x="1394" y="762" font-weight="600">Your agent</text><text x="1394" y="782">Your weekly update is ready</text><text x="1394" y="894" font-weight="600">You</text><text x="1394" y="915">Looks good, send it</text></g><rect x="1500" y="812" width="162" height="46" rx="7" fill="#3D2418"/><svg x="1514" y="823" width="23" height="23" color="#F0E4D2"><use href="#spark"/></svg><text x="1546" y="840.5" font-size="14.7" fill="#F0E4D2">Approve</text></svg>
+        <div class="px-[15px] pb-[15px] pt-[23px]"><h3 class="h4 flex items-center gap-2"><span class="chip h-[26px] w-8 font-sans text-[16px] font-medium tracking-normal">3</span>Run, with you in it</h3><p class="lead soft mt-[10px] max-w-[260px]">Your system does the routine steps. You make the decisions.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="integrations" class="wrap pt-[120px] md:pt-[202px]">
+    <div class="flex flex-col items-center text-center"><p class="tag">Integrations</p><h2 class="h2 mt-[18px]">Works with the tools you already use</h2></div>
+    <div class="mt-[60px] flex h-[288px] flex-col justify-center gap-[26px] rounded-[16px] border border-sandline"><div class="fade-x mx-auto w-[92%]"><div class="run py-1" data-apps="cohere-icon,hubspot,slack-icon,zendesk-icon,salesforce,whatsapp-icon,claude-icon" style="--t:36s;--d:-33.4s"></div></div><div class="fade-x mx-auto -mt-2 w-[92%]"><div class="run back py-1" data-apps="zendesk-icon,salesforce,whatsapp-icon,claude-icon,cohere-icon,google-calendar,hubspot,slack-icon" style="--t:41s"></div></div></div>
+  </section>
+
+  <section id="faq" class="wrap grid gap-10 pt-[120px] md:pt-[200px] lg:grid-cols-[360px_1fr] xl:grid-cols-[1fr_826px]">
+    <div><p class="tag">FAQ</p><h2 class="h2 mt-[17px] max-w-[360px]">Questions you may have</h2><p class="lead soft mt-[14px]">Still have a question?</p><a href="#contact" class="btn btn-ink mt-[16px]">Contact</a></div>
+    <div class="flat min-w-0 self-start">
+      <details name="faq" open><summary class="text-[18px] font-medium">What is Nomadai Locals?<svg width="18" height="18" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 9H17"/><path class="plus" d="M9 1V17"/></svg></summary><div class="lead space-y-[26px] px-[23px] pb-[24px]"><p>Nomadai Locals is an AI business that helps enterprises, entrepreneurs and employees put AI to practical use.</p><p>We start with simple guides and grow into complete systems, always with a person in the loop.</p></div></details>
+      <details name="faq"><summary class="text-[18px] font-medium">Do I need to be technical?<svg width="18" height="18" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 9H17"/><path class="plus" d="M9 1V17"/></svg></summary><div class="lead space-y-[26px] px-[23px] pb-[24px]"><p>No. If you can explain a task to a colleague, you can explain it to us. We show you how each part works in plain English.</p></div></details>
+      <details name="faq"><summary class="text-[18px] font-medium">Which AI models do you use?<svg width="18" height="18" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 9H17"/><path class="plus" d="M9 1V17"/></svg></summary><div class="lead space-y-[26px] px-[23px] pb-[24px]"><p>Any model. We choose with you, based on the task. That could be Claude, Gemini, ChatGPT, Muse, Grok or Hermes.</p></div></details>
+      <details name="faq"><summary class="text-[18px] font-medium">Who checks what the AI does?<svg width="18" height="18" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 9H17"/><path class="plus" d="M9 1V17"/></svg></summary><div class="lead space-y-[26px] px-[23px] pb-[24px]"><p>You do. We build in checkpoints, so important steps wait for you to approve, edit or stop them.</p></div></details>
+      <details name="faq"><summary class="text-[18px] font-medium">What happens in the free AI diagnosis?<svg width="18" height="18" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 9H17"/><path class="plus" d="M9 1V17"/></svg></summary><div class="lead space-y-[26px] px-[23px] pb-[24px]"><p>We talk through how you work, look for tasks where AI could help, and suggest a sensible place to start.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="relative isolate mx-2 mb-2 mt-[120px] overflow-hidden rounded-[16px] bg-espresso text-cream md:mt-[200px]">
+  <img src="assets/footer-city-brand.webp" alt="" width="1962" height="1037" class="absolute inset-0 -z-10 h-full w-full object-cover object-bottom" loading="lazy">
+  <div class="flex flex-col items-center px-4 pt-[110px] text-center md:pt-[149px]">
+    <p class="tag tag-night">Take the first step</p>
+    <h2 class="h2 mt-[18px] max-w-[600px]">Find out where AI can help you <img src="assets/brand/bolt.svg" alt="" width="40" height="40" class="ml-1 inline-block h-[.9em] w-[.9em] align-[-.08em]"></h2>
+    <div class="mt-[32px] flex flex-col gap-3 sm:flex-row"><a href="#contact" data-book class="btn btn-ember">Book a free AI diagnosis</a><a href="#steps" class="btn btn-cream">See how it works</a></div>
+  </div>
+  <div class="wrap mb-[20px] mt-[160px] flex flex-col justify-between gap-12 rounded-[16px] bg-cocoa p-7 md:mb-[50px] md:px-[60px] md:py-[54px] lg:min-h-[290px] lg:flex-row">
+    <div class="flex flex-col">
+      <a href="#top" class="link self-start"><img src="assets/brand/logo-night.svg" alt="Nomadai Locals" width="888" height="115" class="h-auto w-[210px]"></a>
+      <p class="copy mt-[24px] max-w-[340px]">For better enterprises. Better entrepreneurs. Better employees.</p>
+      <p class="copy mt-10 lg:mt-auto">© 2026 Nomadai Locals</p>
+    </div>
+    <nav class="lead grid grid-cols-2 gap-6 sm:flex sm:gap-y-10 sm:gap-x-[97px]" aria-label="Footer">
+      <div class="flex flex-col gap-3"><h3 class="tag tag-night">Explore</h3><a class="link" href="#features">What we build</a><a class="link" href="#stories">Examples</a><a class="link" href="#integrations">Integrations</a></div>
+      <div class="flex flex-col gap-3"><h3 class="tag tag-night">About</h3><a class="link" href="#why">Why us</a><a class="link" href="#steps">How it works</a><a class="link" href="#faq">FAQ</a></div>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const BOOKING_URL = ''; // Paste the booking link here; it powers every "Book a free AI diagnosis" button.
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Copies for the endless loops are hidden from keyboards and screen readers.
+  const twin = (node) => { const c = node.cloneNode(true); c.setAttribute('aria-hidden', 'true'); if (c.matches('button')) c.tabIndex = -1; return c; };
+
+  $('#burger').addEventListener('click', () => {
+    const open = $('#menu').classList.toggle('hidden') === false;
+    $('#menu').classList.toggle('flex', open);
+    $('#burger').setAttribute('aria-expanded', open);
+  });
+  $('#menu').addEventListener('click', (e) => { if (e.target.closest('a')) { $('#menu').classList.add('hidden'); $('#menu').classList.remove('flex'); $('#burger').setAttribute('aria-expanded', false); } });
+
+  const pills = $('#pills'), first = [...pills.children];
+  pills.append(...first.map(twin));
+  pills.addEventListener('click', (e) => { const p = e.target.closest('.pill'); if (p) { $('#q').value = p.textContent.trim(); $('#q').focus(); } });
+  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); if (BOOKING_URL) location.href = BOOKING_URL; else $('#contact').scrollIntoView(); });
+  if (BOOKING_URL) $$('[data-book]').forEach((a) => { a.href = BOOKING_URL; });
+
+  const brands = $('#brands'), set = [...brands.children];
+  for (let i = 0; i < 3; i++) brands.append(...set.map(twin));
+  $$('[data-apps]').forEach((row) => {
+    const names = row.dataset.apps.split(',');
+    for (let i = 0; i < 4; i++) for (const n of names) {
+      const cell = document.createElement('span');
+      cell.className = 'app';
+      cell.innerHTML = `<img src="assets/icons/${n}.svg" alt="${i ? '' : n.replace('-icon', '').replace('-', ' ')}">`;
+      row.append(cell);
+    }
+  });
+
+  // Statements fill in word by word as they scroll through the viewport.
+  const statements = $$('.fill').map((el) => {
+    el.innerHTML = el.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' ');
+    return { el, words: [...el.children] };
+  });
+  function fill() {
+    for (const { el, words } of statements) {
+      const box = el.getBoundingClientRect();
+      const from = +el.dataset.lit;
+      const p = calm ? 1 : Math.min(1, Math.max(0, (innerHeight * .85 - box.top) / (innerHeight * .55)));
+      const rest = +getComputedStyle(el).getPropertyValue('--rest');
+      const lit = Math.max(from, p * (words.length + 1));
+      words.forEach((w, i) => { w.style.opacity = rest + (1 - rest) * Math.min(1, Math.max(0, lit - i)); });
+    }
+  }
+  addEventListener('scroll', fill, { passive: true });
+  addEventListener('resize', fill);
+  fill();
+
+  // Halftone emblem behind the two statements.
+  $$('[data-dots]').forEach((c) => {
+    const g = c.getContext('2d'), s = c.width, step = 22, r = s / 2;
+    g.fillStyle = 'rgba(214,196,171,.45)';
+    for (let y = step; y < s; y += step) for (let x = step; x < s; x += step) {
+      const u = (x - r) / r, v = (y - r) / r, d = Math.hypot(u, v);
+      if (d > .98) continue;
+      const ring = Math.max(0, Math.cos((d - .86) * 12.5)) ** .8;
+      const size = ring * Math.min(1, (1 - d) * 12) * (d < .15 ? .5 : 1);
+      if (size > .12) { g.beginPath(); g.arc(x, y, size * 5, 0, 7); g.fill(); }
+    }
+  });
+
+  const tabs = $$('#cases .case');
+  const pick = (tab) => { tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }); $('#case-prompt').textContent = tab.dataset.prompt; };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => pick(tab));
+    tab.addEventListener('keydown', (e) => { const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (step) { e.preventDefault(); const t = tabs[(i + step + tabs.length) % tabs.length]; pick(t); t.focus(); } });
+  });
+
+  $('#next').addEventListener('click', () => $('#deck').append($('#deck').firstElementChild));
+  $('#prev').addEventListener('click', () => $('#deck').prepend($('#deck').lastElementChild));
+</script>
+</body>
+</html>

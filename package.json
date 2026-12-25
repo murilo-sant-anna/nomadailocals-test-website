@@ -1,0 +1,12 @@
+{
+  "name": "nomadai-locals-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "screenshot": "node screenshot.mjs http://localhost:3000"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

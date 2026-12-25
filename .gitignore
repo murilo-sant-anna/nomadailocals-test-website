@@ -1,0 +1,19 @@
+# Dependencies and system files
+node_modules/
+.DS_Store
+.env*
+.claude/settings.local.json
+
+# Local design work, not part of the live site
+temporary screenshots/
+website-ref.png
+index-fluence-backup.html
+brand_assets/
+
+# Older artwork used only by the backup page
+assets/avatar.webp
+assets/hero-city.webp
+assets/footer-city.webp
+assets/panel-analytics.webp
+assets/panel-integration.webp
+assets/panel-workflow.webp
